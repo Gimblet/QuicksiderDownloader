@@ -1,0 +1,10 @@
+[project]
+name = "python"
+version = "0.8"
+description = "Quick and simple cli tool to mass download any album from Khinsider. Suppports selecting quality"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "beautifulsoup4>=4.14.3",
+    "requests>=2.32.5",
+]
