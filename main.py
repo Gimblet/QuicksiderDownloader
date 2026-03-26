@@ -5,13 +5,13 @@ import urllib.parse
 
 headers = {
     "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.124 Safari/537.36",
-    "Host": "downloads.khinsider.com",
     "Accept-Encoding": "gzip, deflate, br, zstd",
     "Referer": "https://downloads.khinsider.com"
 }
 
 Album = ""
 Quality = 0
+FirstTime = 0
 
 
 def lookout_url(url):
@@ -68,6 +68,13 @@ def seek_each_song(links):
 
 
 def get_download_options(song_urls):
+    global FirstTime
+
+    if FirstTime == 0:
+        print("Downloading now, do not close this window/terminal.")
+    else:
+        FirstTime = 1
+
     remove_repeated = []
 
     for song in song_urls:
@@ -95,16 +102,18 @@ def download_songs(songs, quality):
         path.mkdir(parents=True, exist_ok=True)
         for song in songs[quality]:
             decoded_url = urllib.parse.unquote_plus(song)
+            full_url = urllib.parse.urljoin("https://downloads.khinsider.com", decoded_url)
             session = requests.Session()
             request = session.get(
-                decoded_url,
+                full_url,
                 headers=headers,
             )
             if request.status_code == 200:
-                with open(path / song.split('/')[-1], 'wb') as file:
+                with open(path / decoded_url.split('/')[-1], 'wb') as file:
                     file.write(request.content)
+                    print(decoded_url + " successfully downloaded.")
             else:
-                print("Error: " + song)
+                print(f"Error {request.status_code}: {full_url}")
     except Exception as e:
         print("Error" + str(e))
 
