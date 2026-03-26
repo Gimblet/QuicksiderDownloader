@@ -61,7 +61,7 @@ def seek_each_song(links):
     collected_songs = []
     for link in links:
         link_str = str(link.get('href', ''))
-        if link_str.endswith('.mp3') or link_str.endswith('.flac'):
+        if link_str.endswith('.mp3') or link_str.endswith('.flac') or link_str.endswith('.m4a'):
             collected_songs.append(link_str)
 
     get_download_options(collected_songs)
@@ -72,7 +72,6 @@ def get_download_options(song_urls):
 
     if FirstTime == 0:
         print("Downloading now, do not close this window/terminal.")
-    else:
         FirstTime = 1
 
     remove_repeated = []
@@ -89,7 +88,7 @@ def get_download_options(song_urls):
     for song in remove_repeated:
         if song.endswith('.mp3'):
             songs[0].append(song)
-        elif song.endswith('.flac'):
+        elif song.endswith('.flac') or song.endswith('.m4a'):
             songs[1].append(song)
 
     global Quality
@@ -124,7 +123,10 @@ def main():
           " Example: https://downloads.khinsider.com/game-soundtracks/album/disco-elysium-official-soundtrack-2019")
     url = input("Enter the album url: ")
     global Quality
-    Quality = int(input("Enter the quality you wish to download the songs (0 for mp3, 1 for flac): "))
+    Quality = int(input("Enter the quality you wish to download the songs. (Verify your album available quality before typing)\n" 
+                        "   For MP3 type 0\n"
+                        "   For FLAC or M4A type 1\n"
+                        "Type a number : "))
     lookout_url(url)
 
 

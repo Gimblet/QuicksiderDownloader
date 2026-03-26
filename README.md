@@ -1,7 +1,7 @@
 # QUICKSIDER DOWNLOADER
 
 This project is a dependency light simple cli application that aims to ease the chore of downloading music albums 
-at khinsider.
+at khinsider while being short enough so anyone can read it or modify it to their liking in a glimpse.
 
 ## How to use
 Make sure you have Python and uv installed.
